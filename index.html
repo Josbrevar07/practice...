@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Quiz: Desarrollo vs Ambiente</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        background: #f0f8f5;
+      }
+      h2 {
+        color: #2e7d32;
+        text-align: center;
+        padding: 20px;
+      }
+      p {
+        padding: 0 15px;
+      }
+      .question {
+        margin: 20px;
+      }
+      .feedback {
+        font-weight: bold;
+        margin-top: 10px;
+      }
+      button {
+        margin-top: 10px;
+        padding: 10px 20px;
+        font-size: 1em;
+        border: none;
+        border-radius: 5px;
+        background: #2e7d32;
+        color: white;
+        cursor: pointer;
+      }
+      button:hover {
+        background: #1b5e20;
+      }
+      #nextBtn {
+        display: none;
+      }
+      #footer {
+        margin-top: 40px;
+        text-align: center;
+        padding: 15px;
+        background: #e0e0e0;
+      }
+      #footer img {
+        width: 8vw;
+        max-width: 40px;
+        margin: 0 10px;
+        vertical-align: middle;
+      }
+      @media (max-width: 600px) {
+        h2 {
+          font-size: 1.2em;
+        }
+        button {
+          width: 100%;
+          font-size: 1em;
+        }
+        #footer img {
+          width: 12vw;
+          max-width: 35px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <h1>María del Mar y Josué presentan un ejercicio interactivo</h1>
+    <h2>🌍 Desarrollo Humano y Equilibrio Ambiental</h2>
+    <p>
+      Responde paso a paso y recibe explicaciones como si un compañero te
+      apoyara.
+    </p>
+
+    <div id="quiz"></div>
+    <div id="feedback" class="feedback"></div>
+    <button id="nextBtn">Siguiente</button>
+
+    <div id="footer">
+      <p>
+        <strong
+          >Ejercicio en línea diseñado y elaborado en Santiago de Puriscal, San
+          José, Costa Rica.</strong
+        >
+      </p>
+      <p>Josbrevar 07 Special ✨</p>
+      <!-- Íconos sociales con enlaces -->
+      <a href="https://www.facebook.com/josue.brenesvargas" target="_blank"
+        ><img
+          src="https://cdn-icons-png.flaticon.com/512/733/733547.png"
+          alt="Facebook"
+      /></a>
+      <a href="https://walink.co/341b8e" target="_blank"
+        ><img
+          src="https://cdn-icons-png.flaticon.com/512/733/733585.png"
+          alt="WhatsApp"
+      /></a>
+      <a href="https://www.instagram.com/josbrevar07/" target="_blank"
+        ><img
+          src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png"
+          alt="Instagram"
+      /></a>
+      <a href="https://www.youtube.com/@josbrevar0773" target="_blank"
+        ><img
+          src="https://cdn-icons-png.flaticon.com/512/1384/1384060.png"
+          alt="YouTube"
+      /></a>
+    </div>
+
+    <script>
+      const questions = [
+        {
+          text: "1. Una ciudad quiere construir más fábricas para generar empleo. ¿Qué acción educativa sería más adecuada?",
+          options: {
+            a: "Ignorar el impacto ambiental y priorizar el empleo",
+            b: "Evaluar beneficios económicos y costos ambientales",
+          },
+          correct: "b",
+          explanation:
+            "Un compañero te diría: 'La educación debe enseñar a equilibrar economía y ambiente, no ignorar uno por el otro.'",
+        },
+        {
+          text: "2. Verdadero o falso: La educación ambiental busca frenar el desarrollo humano.",
+          options: { true: "Verdadero", false: "Falso" },
+          correct: "false",
+          explanation:
+            "Tu colega explicaría: 'No frena el desarrollo, lo orienta hacia prácticas sostenibles.'",
+        },
+        {
+          text: "3. ¿Qué estrategia educativa ayuda a equilibrar desarrollo y ambiente?",
+          options: {
+            a: "Promover consumo responsable y energías limpias",
+            b: "Incentivar solo el crecimiento económico",
+          },
+          correct: "a",
+          explanation:
+            "Un compañero apoyaría: 'Si usamos energías limpias y consumimos responsablemente, podemos crecer sin destruir el planeta.'",
+        },
+        {
+          text: "4. ¿Qué rol tiene la educación en la relación desarrollo‑ambiente?",
+          options: {
+            a: "Formar ciudadanos críticos y responsables",
+            b: "Solo transmitir información sin reflexión",
+          },
+          correct: "a",
+          explanation:
+            "El aprendizaje entre pares diría: 'La educación debe formar ciudadanos capaces de decidir con conciencia ambiental.'",
+        },
+        {
+          text: "5. ¿Cuál de estas prácticas educativas fomenta la cooperación ambiental?",
+          options: {
+            a: "Debates sobre políticas sostenibles",
+            b: "Ignorar la participación estudiantil",
+          },
+          correct: "a",
+          explanation:
+            "Un compañero te recordaría: 'Los debates permiten compartir ideas y construir soluciones colectivas.'",
+        },
+        {
+          text: "6. ¿Qué recurso didáctico ayuda a visualizar la relación entre desarrollo y ambiente?",
+          options: {
+            a: "Mapa conceptual",
+            b: "Memorizar definiciones sin contexto",
+          },
+          correct: "a",
+          explanation:
+            "Tu colega explicaría: 'Un mapa conceptual muestra cómo los conceptos se relacionan y facilita la comprensión.'",
+        },
+        {
+          text: "7. ¿Qué acción educativa fortalece el equilibrio ambiental en la comunidad?",
+          options: {
+            a: "Proyectos escolares de reciclaje y reforestación",
+            b: "Ignorar la participación comunitaria",
+          },
+          correct: "a",
+          explanation:
+            "Un compañero apoyaría: 'Los proyectos prácticos permiten aplicar lo aprendido y cuidar el entorno.'",
+        },
+      ];
+
+      let current = 0;
+      let score = 0;
+
+      function showQuestion() {
+        const q = questions[current];
+        const quizDiv = document.getElementById("quiz");
+        quizDiv.innerHTML = `<p>${q.text}</p>`;
+        for (const key in q.options) {
+          quizDiv.innerHTML += `<label><input type="radio" name="q${current}" value="${key}"> ${q.options[key]}</label><br>`;
+        }
+        quizDiv.innerHTML += `<button onclick="checkAnswer()">Comprobar</button>`;
+        document.getElementById("feedback").textContent = "";
+        document.getElementById("nextBtn").style.display = "none";
+      }
+
+      function checkAnswer() {
+        const q = questions[current];
+        const selected = document.querySelector(
+          `input[name="q${current}"]:checked`,
+        );
+        const feedback = document.getElementById("feedback");
+        if (!selected) {
+          feedback.textContent = "Selecciona una opción.";
+          feedback.style.color = "orange";
+          return;
+        }
+        if (selected.value === q.correct) {
+          feedback.textContent = "¡Correcto! 🌟 " + q.explanation;
+          feedback.style.color = "green";
+          score++;
+        } else {
+          feedback.textContent =
+            "Incorrecto. Piensa como tu compañero: " + q.explanation;
+          feedback.style.color = "red";
+        }
+        document.getElementById("nextBtn").style.display = "inline";
+      }
+
+      document.getElementById("nextBtn").onclick = function () {
+        current++;
+        if (current < questions.length) {
+          showQuestion();
+        } else {
+          document.getElementById("quiz").innerHTML =
+            `<h3>🎉 ¡Lo logramos juntos! El verdadero desarrollo respeta la vida del planeta.<br>Tu puntaje: ${score} de ${questions.length}</h3>`;
+          document.getElementById("nextBtn").style.display = "none";
+        }
+      };
+
+      showQuestion();
+    </script>
+  </body>
+</html>
